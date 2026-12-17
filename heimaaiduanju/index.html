@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>黑马ai短剧_AI短剧制作工具_智能短剧生成平台</title>
+<meta name="description" content="黑马ai短剧是面向短剧创作者的AI智能短剧生成平台，提供剧本生成、分镜设计、角色配音与成片剪辑服务，助你快速完成竖屏短剧创作与分发。">
+<meta name="keywords" content="黑马ai短剧,AI短剧制作,智能短剧生成,短剧AI工具,竖屏短剧">
+<meta name="author" content="黑马ai短剧">
+<meta name="theme-color" content="#2b2f8f">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2b2f8f;
+  --brand-2:#4b52d6;
+  --brand-3:#7b83f8;
+  --accent:#f2a03d;
+  --ink:#1b1d2b;
+  --ink-2:#3a3f57;
+  --muted:#5d6480;
+  --line:#dfe2f0;
+  --bg:#f6f7fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 28px rgba(43,47,143,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(92%,var(--maxw));margin-inline:auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:.6rem 1rem;border-radius:8px}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.15rem;color:var(--brand);letter-spacing:.5px}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-3));
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:900;
+  box-shadow:0 6px 14px rgba(43,47,143,.32);
+}
+.nav{display:flex;align-items:center;gap:.25rem}
+.nav a{
+  color:var(--ink-2);font-size:.94rem;padding:.5rem .7rem;border-radius:8px;font-weight:500;
+  transition:background .2s,color .2s;
+}
+.nav a:hover{background:#eef0ff;color:var(--brand);text-decoration:none}
+.nav a.active{color:#fff;background:var(--brand)}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;padding:.5rem .8rem;border-radius:10px;font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:hover{background:var(--brand-2)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+   radial-gradient(900px 420px at 12% -10%,rgba(123,131,248,.30),transparent 60%),
+   radial-gradient(700px 380px at 92% 8%,rgba(242,160,61,.22),transparent 62%),
+   linear-gradient(160deg,#252a6e 0%,#2b2f8f 48%,#3a3fb0 100%);
+  color:#fff;
+  padding:4.5rem 0 4rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.3;margin:0 0 1rem;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:1.03rem;color:#e2e5ff;max-width:34em;margin:0 0 1.5rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.6rem}
+.btn{
+  display:inline-block;padding:.72rem 1.5rem;border-radius:999px;font-weight:700;font-size:.96rem;border:2px solid transparent;cursor:pointer;
+  transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#2b1c00;box-shadow:0 10px 22px rgba(242,160,61,.34)}
+.btn-primary:hover{background:#ffb455}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.22)}
+.hero-stats div span{display:block;font-size:1.4rem;font-weight:800;color:#fff}
+.hero-stats div small{color:#c7cbff;font-size:.82rem}
+.hero-visual{
+  border-radius:22px;overflow:hidden;box-shadow:0 26px 60px rgba(8,10,50,.45);
+  border:1px solid rgba(255,255,255,.22);
+  transform:rotate(-1.2deg);
+}
+.hero-visual img{aspect-ratio:4/3;object-fit:cover}
+
+/* Section base */
+section{padding:3.6rem 0}
+.stats-strip{background:#fff;border-bottom:1px solid var(--line)}
+.sec-head{max-width:46em;margin-bottom:2rem}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--brand-2);background:#eef0ff;padding:.3rem .8rem;border-radius:999px;margin-bottom:.8rem;
+}
+h2{font-size:clamp(1.35rem,2.4vw,1.85rem);line-height:1.35;margin:0 0 .8rem;font-weight:800}
+h3{font-size:1.08rem;margin:0 0 .55rem;font-weight:700}
+.sec-head p{color:var(--muted);margin:0}
+
+/* Feature grid */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+  position:relative;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c9cdf5}
+.card .ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;
+  background:linear-gradient(135deg,#eef0ff,#e2e6ff);color:var(--brand);margin-bottom:.9rem;
+}
+.card p{color:var(--muted);font-size:.93rem;margin:0}
+.card .tag{
+  font-size:.74rem;color:var(--brand-2);background:#eef0ff;padding:.15rem .55rem;border-radius:6px;font-weight:700;
+}
+
+/* Filter / search */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.4rem}
+.search-box{
+  display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.35rem .35rem .35rem 1rem;flex:1 1 260px;max-width:420px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.search-box:focus-within{border-color:var(--brand-2);box-shadow:0 0 0 4px rgba(75,82,214,.14)}
+.search-box input{border:0;outline:0;flex:1;font-size:.94rem;background:transparent;color:var(--ink);padding:.35rem 0}
+.search-box button{
+  border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.5rem 1.1rem;font-size:.88rem;font-weight:700;cursor:pointer;
+}
+.search-box button:hover{background:var(--brand-2)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;padding:.4rem 1rem;font-size:.86rem;cursor:pointer;font-weight:600;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-3);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-note{width:100%;font-size:.86rem;color:var(--muted);margin-top:-.4rem}
+.search-note b{color:var(--brand-2)}
+
+/* Topic cards */
+.topic-card{display:flex;flex-direction:column;overflow:hidden;padding:0}
+.topic-card img{aspect-ratio:16/10;object-fit:cover;transition:transform .4s}
+.topic-card:hover img{transform:scale(1.05)}
+.topic-body{padding:1.1rem 1.2rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.topic-body h3{font-size:1.03rem}
+.topic-body p{color:var(--muted);font-size:.9rem;flex:1;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.8rem;color:var(--muted)}
+.kw-pill{background:#eef0ff;color:var(--brand-2);border-radius:999px;padding:.12rem .6rem;font-weight:700;font-size:.76rem}
+.card-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.act{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.34rem .8rem;font-size:.82rem;color:var(--ink-2);cursor:pointer;font-weight:600;
+  display:inline-flex;align-items:center;gap:.35rem;transition:all .18s;
+}
+.act:hover{border-color:var(--brand-3);color:var(--brand);background:#f6f7ff}
+.act.is-on{background:#fff4e6;border-color:var(--accent);color:#8a5200}
+.act.liked{background:#fdecec;border-color:#e88a8a;color:#9b2020}
+
+/* Steps */
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem 1.2rem 1.2rem}
+.step::before{
+  counter-increment:step;content:counter(step,decimal-leading-zero);
+  font-size:1.6rem;font-weight:900;color:#d7dbf7;display:block;margin-bottom:.4rem;line-height:1;
+}
+.step h3{font-size:1rem}
+.step p{color:var(--muted);font-size:.9rem;margin:0}
+
+/* FAQ */
+.faq{max-width:860px}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.15rem;font-size:.98rem;font-weight:700;color:var(--ink);
+  display:flex;justify-content:space-between;gap:1rem;cursor:pointer;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .sign{color:var(--brand-2);font-size:1.2rem;line-height:1;transition:transform .2s}
+.faq-item.open .faq-q .sign{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.15rem}
+.faq-item.open .faq-a{max-height:400px;padding-bottom:1.05rem}
+.faq-a p{margin:0;color:var(--muted);font-size:.92rem}
+
+/* CTA band */
+.cta{
+  background:linear-gradient(135deg,#2b2f8f,#4b52d6 60%,#6068e0);
+  color:#fff;border-radius:22px;padding:2.6rem 2rem;text-align:center;
+  box-shadow:0 22px 50px rgba(43,47,143,.28);
+}
+.cta h2{color:#fff}
+.cta p{color:#dfe2ff;max-width:40em;margin:0 auto 1.5rem}
+.cta .btn-primary{background:#fff;color:var(--brand)}
+
+/* Footer */
+.site-footer{background:#191c3d;color:#c3c7e6;padding:2.8rem 0 1.6rem;margin-top:1rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.site-footer h3{color:#fff;font-size:.98rem;margin-bottom:.7rem}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer li{margin-bottom:.42rem;font-size:.9rem}
+.site-footer a{color:#c3c7e6}
+.site-footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;font-size:.84rem;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;color:#9aa0c8}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);
+  background:#1b1d2b;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;font-weight:600;
+  opacity:0;pointer-events:none;transition:transform .28s,opacity .28s;z-index:90;box-shadow:0 12px 30px rgba(0,0,0,.28);
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.to-top{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 10px 22px rgba(43,47,143,.35);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-2);transform:translateY(-3px)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{transform:none}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:.5rem .9rem .9rem;gap:.15rem;
+    display:none;box-shadow:0 14px 26px rgba(27,29,43,.10);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .8rem;border-radius:10px}
+  .grid-3,.grid-2,.grid-4{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  section{padding:2.6rem 0}
+  .hero{padding:3rem 0 2.6rem}
+  .hero-stats{gap:1.1rem}
+  .cta{padding:2rem 1.2rem;border-radius:18px}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="黑马ai短剧 首页">
+      <span class="logo-mark" aria-hidden="true">黑</span>
+      <span>黑马ai短剧</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">☰ 菜单</button>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <a href="#features">核心能力</a>
+      <a href="#topics">创作场景</a>
+      <a href="#workflow">制作流程</a>
+      <a href="#stories">行业洞察</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow" style="background:rgba(255,255,255,.16);color:#ffe2b8">AI 短剧创作引擎</p>
+        <h1>黑马ai短剧：让每一个创意都<em>快速成片</em></h1>
+        <p class="lead">黑马ai短剧面向短剧创作者、MCN 机构与品牌内容团队，把剧本构思、分镜设计、角色配音、字幕包装与成片剪辑收拢到一条智能工作流中。输入一句故事梗概，系统即可生成可用的剧本框架与镜头方案，让竖屏短剧从灵感到上线的时间被显著压缩。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#topics">浏览创作场景</a>
+          <a class="btn btn-ghost" href="#workflow">了解制作流程</a>
+        </div>
+        <div class="hero-stats">
+          <div><span>12 类</span><small>短剧题材模板</small></div>
+          <div><span>8 分钟</span><small>单集草稿成型</small></div>
+          <div><span>4 种</span><small>配音风格方案</small></div>
+        </div>
+      </div>
+      <figure class="hero-visual" style="margin:0">
+        <img src="https://images.unsplash.com/photo-1596727147705-61a532a659bd?auto=format&fit=crop&w=1200&q=70" alt="短剧创作团队在黑马ai短剧工作台前讨论分镜方案" width="1200" height="900" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section id="features" style="background:#fff;border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">核心能力</span>
+        <h2>黑马ai短剧能把创作链条上的哪些事做完</h2>
+        <p>短剧的胜负往往不在拍摄现场，而在前期构思与后期取舍。黑马ai短剧围绕“写、拆、配、剪”四个环节提供智能能力，帮助团队把有限的精力集中在人物弧光与情绪节奏上，而不是重复性的文本搬运与素材检索。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">✍</div>
+          <h3>剧本智能生成</h3>
+          <p>输入题材、冲突类型与目标平台，黑马ai短剧输出带分场标记的短剧剧本草稿，包含开场钩子、反转节点与结尾留白，方便编剧在此基础上做二次加工。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🎬</div>
+          <h3>分镜与镜头语言</h3>
+          <p>系统按台词节奏拆解镜头，标注景别、机位与转场建议，并输出竖屏 9:16 的构图参考，减少拍摄现场因镜头衔接不足而返工的情况。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🎙</div>
+          <h3>多风格角色配音</h3>
+          <p>针对霸总、甜妹、悬疑旁白等常见短剧人物设定，提供多种情绪基调的配音方案，支持语速与停顿微调，便于先做声音小样再决定正式录音。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">✂</div>
+          <h3>自动粗剪与字幕</h3>
+          <p>上传素材或使用模板片段，黑马ai短剧按剧本顺序完成镜头排列与字幕对齐，导出带安全区的成片草稿，方便后期团队接续精修。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">📈</div>
+          <h3>投流素材适配</h3>
+          <p>同一剧本可快速生成多个时长版本的剪辑方案，用于测试不同开场钩子的完播表现，为短剧投放团队提供可对比的素材变体。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🧩</div>
+          <h3>协作与版本管理</h3>
+          <p>编剧、导演与剪辑可在同一项目内查看版本记录，评论直接挂在分场或镜头条目上，避免多轮修改过程中关键意见被遗漏。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">创作场景</span>
+        <h2>不同类型的短剧，黑马ai短剧怎么用</h2>
+        <p>短剧题材差异直接影响提示词写法与镜头密度。下面的场景库按题材与用途分类，点击标签即可筛选，输入关键词可以快速定位到适合你团队的具体方案。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <input type="search" id="topicSearch" placeholder="搜索场景，如：悬疑、品牌、竖屏" aria-label="搜索创作场景">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="题材筛选">
+          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="都市" aria-pressed="false">都市情感</button>
+          <button class="chip" data-filter="悬疑" aria-pressed="false">悬疑推理</button>
+          <button class="chip" data-filter="品牌" aria-pressed="false">品牌营销</button>
+          <button class="chip" data-filter="古装" aria-pressed="false">古装奇幻</button>
+        </div>
+        <p class="search-note" id="searchNote">当前展示 <b id="countNum">6</b> 个创作场景。</p>
+      </div>
+
+      <div class="grid grid-3" id="topicGrid">
+        <article class="card topic-card" data-cat="都市" data-key="都市情感 反转 竖屏短剧 完播率">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=70" alt="都市情感短剧在都市街景中拍摄的情绪对手戏场景" loading="lazy" width="900" height="560">
+          <div class="topic-body">
+            <span class="kw-pill">都市情感</span>
+            <h3>三段式反转的都市情感短剧</h3>
+            <p>针对完播率导向的平台，黑马ai短剧会先把冲突前置到前 15 秒，再按“误会—揭露—选择”的三段结构铺排情绪。系统给出的分镜密度更高，单集镜头数控制在观众不易疲劳的区间。</p>
+            <div class="meta"><span>推荐时长 90—120 秒</span><span>适用：竖屏平台</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="128">♡ <span class="n">128</span></button>
+              <button class="act save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card topic-card" data-cat="悬疑" data-key="悬疑推理 线索 网剧 短剧">
+          <img src="https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=900&q=70" alt="悬疑短剧拍摄中的暗调室内场景与线索道具特写" loading="lazy" width="900" height="560">
+          <div class="topic-body">
+            <span class="kw-pill">悬疑推理</span>
+            <h3>线索闭环的悬疑短剧方案</h3>
+            <p>悬疑题材最怕逻辑跳跃。使用黑马ai短剧时，可以在提示中要求输出“线索清单”，系统会把关键道具、时间点与人物动机逐条列出，帮助编剧在收尾时逐一闭合。</p>
+            <div class="meta"><span>推荐时长 150 秒</span><span>适用：系列化内容</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="96">♡ <span class="n">96</span></button>
+              <button class="act save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card topic-card" data-cat="品牌" data-key="品牌营销 产品植入 短剧 带货">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=900&q=70" alt="品牌营销短剧中的产品与人物互动画面，用于内容化种草" loading="lazy" width="900" height="560">
+          <div class="topic-body">
+            <span class="kw-pill">品牌营销</span>
+            <h3>让产品自然出镜的品牌短剧</h3>
+            <p>品牌短剧的难点是植入不硬。黑马ai短剧会按使用场景而非功能罗列来安排产品戏份，把卖点放进人物行动里，同时给出可替换的品牌口播备选句，方便多方审核后定稿。</p>
+            <div class="meta"><span>推荐时长 60—90 秒</span><span>适用：种草投放</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="214">♡ <span class="n">214</span></button>
+              <button class="act save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card topic-card" data-cat="古装" data-key="古装奇幻 仙侠 场景 特效">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=70" alt="古装奇幻短剧的外景氛围参考，用于说明场景与特效设计" loading="lazy" width="900" height="560">
+          <div class="topic-body">
+            <span class="kw-pill">古装奇幻</span>
+            <h3>低预算可控的古装奇幻分镜</h3>
+            <p>古装与奇幻题材对场景要求高，但预算常常有限。黑马ai短剧在分镜阶段就标注哪些镜头可用近景与特写替代大场面，把特效集中在关键 3—5 个镜头，控制整体成本。</p>
+            <div class="meta"><span>推荐时长 100 秒</span><span>适用：小成本试水</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="73">♡ <span class="n">73</span></button>
+              <button class="act save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card topic-card" data-cat="都市" data-key="职场 都市 群像 短剧">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=70" alt="职场题材短剧拍摄现场，团队围绕剧本进行台词对读" loading="lazy" width="900" height="560">
+          <div class="topic-body">
+            <span class="kw-pill">都市情感</span>
+            <h3>职场群像短剧的对白节奏打磨</h3>
+            <p>职场群像戏信息量大，观众注意力容易被分散。黑马ai短剧会在生成阶段把每句台词的作用标注出来，提示哪些句子属于信息交代、哪些属于情绪推进，便于删减冗余对白。</p>
+            <div class="meta"><span>推荐时长 80—120 秒</span><span>适用：系列剧情</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="58">♡ <span class="n">58</span></button>
+              <button class="act save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card topic-card" data-cat="品牌" data-key="品牌 IP 连载 短剧 内容">
+          <img src="https://images.unsplash.com/photo-1533929736458-ca588d08c8be?auto=format&fit=crop&w=900&q=70" alt="品牌IP连载短剧的宣传视觉，体现统一人物设定与视觉风格" loading="lazy" width="900" height="560">
+          <div class="topic-body">
+            <span class="kw-pill">品牌营销</span>
+            <h3>品牌 IP 连载短剧的设定一致性</h3>
+            <p>连载内容最怕人物前后不一致。黑马ai短剧支持维护角色设定卡，包含性格关键词、说话习惯与服装色彩倾向，每次生成新一集时自动引用，让系列化短剧保持统一观感。</p>
+            <div class="meta"><span>推荐时长 60 秒/集</span><span>适用：长期更新</span></div>
+            <div class="card-actions">
+              <button class="act like" data-base="137">♡ <span class="n">137</span></button>
+              <button class="act save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="search-note" id="noResult" hidden>没有找到匹配的创作场景，换个关键词试试，或点击“全部”查看所有方案。</p>
+    </div>
+  </section>
+
+  <section id="workflow" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">制作流程</span>
+        <h2>从一句话梗概到可审片草稿的四步</h2>
+        <p>黑马ai短剧的流程设计刻意保持短路径：每个环节都留下可人工干预的节点，反对“一键成片后无法修改”的黑箱方式。下面是一个团队通常采用的协作顺序。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>设定题材与人物</h3>
+          <p>填写题材、目标平台、主要人物关系与情绪基调。系统据此生成创作约束，避免后续文案风格漂移。</p>
+        </article>
+        <article class="step">
+          <h3>生成剧本草稿</h3>
+          <p>输出分场剧本，标注钩子位置与反转点。编剧逐场修改后，系统会同步更新镜头拆解建议。</p>
+        </article>
+        <article class="step">
+          <h3>拆解分镜与配音</h3>
+          <p>按台词节奏生成分镜表，选择配音风格试听小样，确定后再进入正式拍摄与录音环节。</p>
+        </article>
+        <article class="step">
+          <h3>粗剪与多版本导出</h3>
+          <p>生成带字幕的粗剪草稿，并输出不同开场版本，用于小范围测试后再决定最终投放素材。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">行业洞察</span>
+        <h2>关于 AI 短剧制作的几点实践观察</h2>
+        <p>过去一年，短剧行业的竞争从“有没有内容”转向“能不能持续稳定地做出内容”。以下观察来自黑马ai短剧在内容团队协作中的实际使用反馈。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>开场钩子比完整故事更先被验证</h3>
+          <p>许多团队会先为新剧准备三到五个不同开场，用黑马ai短剧快速生成对应的分镜与配音版本，再交由剪辑师做成测试素材。真正决定成败的往往是前十几秒的信息密度和悬念强度，而不是中段的情节铺陈。把开场测试前置，可以避免整集拍完才发现节奏偏慢。</p>
+        </article>
+        <article class="card">
+          <h3>AI 负责结构，人负责细节</h3>
+          <p>黑马ai短剧在剧本结构、镜头顺序与字幕对齐上效率突出，但人物特有的小动作、地域语言习惯与演员临场发挥，仍然是人类创作者的不可替代部分。成熟的团队通常把 AI 输出当作“结构底稿”，把创作时间省下来用于打磨表演与情绪转折。</p>
+        </article>
+        <article class="card">
+          <h3>系列化比单集更依赖设定管理</h3>
+          <p>当一个账号连续更新二十集以上时，角色称呼、时间线与关键道具容易出现前后矛盾。使用黑马ai短剧的角色设定卡与线索清单功能，可以在生成新剧本时自动校验部分冲突，显著降低后期返工与观众吐槽的概率。</p>
+        </article>
+        <article class="card">
+          <h3>成本控制发生在分镜阶段</h3>
+          <p>场景与特效费用往往在分镜确认后才真正暴露。黑马ai短剧会在分镜表中提示哪些镜头属于高成本项，创作者可以据此提前决定改用近景、拆镜或调整叙事方式，把预算集中投向真正影响观感的关键画面。</p>
+        </article>
+      </div>
+      <div class="cta" style="margin-top:2.4rem">
+        <h2>现在就可以用黑马ai短剧开始你的第一集</h2>
+        <p>不需要重新搭建工作流，把现有梗概与人物设定带进来，先做一集草稿，再决定如何进入正式制作。</p>
+        <a class="btn btn-primary" href="#contact">获取使用说明</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于黑马ai短剧的常见疑问</h2>
+        <p>以下是内容团队在引入黑马ai短剧时提出频率较高的问题，点击可展开查看说明。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">黑马ai短剧适合什么样的团队使用？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>适合小规模短剧创作团队、MCN 内容组以及品牌自有内容部门。只要团队已经在做竖屏内容，把剧本、分镜和字幕环节交给黑马ai短剧处理，通常能减少重复劳动。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">生成的剧本可以直接开拍吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>建议作为结构底稿使用。黑马ai短剧的输出已经包含分场与冲突节点，但台词中的个性化表达、演员可执行的动作设计，仍需要编剧与导演做一轮调整后再进入拍摄。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">配音方案可以试听后再决定吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。系统会针对同一段台词生成多种情绪基调的配音小样，支持调节语速与停顿，团队可先小样对比，再把确定的风格同步到后续分镜。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">多集更新时如何保持一致？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>使用角色设定卡与线索清单即可。把核心人物的性格、说话习惯与关键道具记录下来，黑马ai短剧在生成新一集时会自动引用，减少人物与情节前后冲突。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">是否支持多版本素材输出？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>支持。同一剧本可按不同时长与不同开场钩子导出多个粗剪版本，便于投放团队做小范围对比测试后再放大投入。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">联系我们</span>
+        <h2>与黑马ai短剧团队沟通你的项目</h2>
+        <p>如果你正在筹备短剧项目，或希望把现有内容流程接入黑马ai短剧，可以通过以下方式联系。我们会在工作日内回复，并根据题材与团队规模提供使用建议。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>商务合作</h3>
+          <p>品牌定制短剧、系列 IP 共建与平台内容合作，可提供项目背景与目标，我们会安排对应的方案沟通。</p>
+        </article>
+        <article class="card">
+          <h3>产品咨询</h3>
+          <p>关于剧本生成、分镜拆解、配音小样与粗剪导出的具体使用方式，可获取一份针对团队角色的操作说明。</p>
+        </article>
+        <article class="card">
+          <h3>内容反馈</h3>
+          <p>使用过程中发现的生成问题或希望新增的短剧题材模板，欢迎提交，我们会纳入后续版本迭代。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>黑马ai短剧</h3>
+        <p style="font-size:.9rem;margin:0">面向短剧创作者的 AI 智能短剧生成平台，覆盖剧本、分镜、配音与粗剪环节，帮助团队稳定输出竖屏短剧内容。</p>
+      </div>
+      <div>
+        <h3>核心能力</h3>
+        <ul>
+          <li><a href="#features">剧本智能生成</a></li>
+          <li><a href="#features">分镜与镜头语言</a></li>
+          <li><a href="#features">多风格角色配音</a></li>
+          <li><a href="#features">自动粗剪与字幕</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>创作场景</h3>
+        <ul>
+          <li><a href="#topics">都市情感短剧</a></li>
+          <li><a href="#topics">悬疑推理短剧</a></li>
+          <li><a href="#topics">品牌营销短剧</a></li>
+          <li><a href="#topics">古装奇幻短剧</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>了解我们</h3>
+        <ul>
+          <li><a href="#workflow">制作流程</a></li>
+          <li><a href="#stories">行业洞察</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">联系我们</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 黑马ai短剧 · AI 短剧制作与智能短剧生成平台</span>
+      <span>内容示例仅用于产品能力说明</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 收起' : '☰ 菜单';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* 场景筛选 + 搜索 */
+  var grid = document.getElementById('topicGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.topic-card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var searchInput = document.getElementById('topicSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var countNum = document.getElementById('countNum');
+  var noResult = document.getElementById('noResult');
+  var activeFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var key = (card.getAttribute('data-key') + ' ' + card.textContent).toLowerCase();
+      var okCat = (activeFilter === 'all') || (cat === activeFilter);
+      var okKey = (!q) || key.indexOf(q) !== -1;
+      var show = okCat && okKey;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    countNum.textContent = visible;
+    noResult.hidden = visible !== 0;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    toast('已按关键词筛选创作场景');
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var n = btn.querySelector('.n');
+      var base = parseInt(btn.getAttribute('data-base'), 10);
+      var on = btn.classList.toggle('liked');
+      n.textContent = on ? (base + 1) : base;
+      btn.firstChild.textContent = on ? '♥ ' : '♡ ';
+      toast(on ? '已点赞该创作场景' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('is-on');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      toast(on ? '已收藏到我的方案库' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 480);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"黑马ai短剧",
+  "applicationCategory":"VideoApplication",
+  "operatingSystem":"Web",
+  "description":"黑马ai短剧是面向短剧创作者的AI智能短剧生成平台，提供剧本生成、分镜设计、角色配音与成片粗剪服务。",
+  "url":"https://www.example.com/heima-ai-duanju",
+  "inLanguage":"zh-CN",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"CNY",
+    "description":"基础功能可免费体验"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"黑马ai短剧"
+  },
+  "featureList":[
+    "剧本智能生成",
+    "分镜与镜头语言拆解",
+    "多风格角色配音",
+    "自动粗剪与字幕对齐",
+    "多版本投流素材导出"
+  ]
+}
+</script>
+</body>
+  </html>
